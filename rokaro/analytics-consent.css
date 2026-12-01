@@ -1,0 +1,14 @@
+/* Scoped optional analytics controls. */
+.rokaro-consent[hidden]{display:none!important}
+.rokaro-consent{position:fixed;z-index:10000;right:16px;bottom:16px;max-width:480px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:20px;background:#F2EAE0;color:#1c1c1c;border:1px solid #D8C2A0;border-radius:4px;box-shadow:0 6px 28px #0003;font:15px/1.5 system-ui,Arial,sans-serif;text-align:left;letter-spacing:normal}
+.rokaro-consent h2{color:#1c1c1c;font:800 19px/1.25 system-ui,Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:0 0 8px}
+.rokaro-consent p{color:#51463d;font:400 14px/1.5 system-ui,Arial,sans-serif;margin:0 0 10px}
+.rokaro-consent .rokaro-consent-privacy{font-size:13px;color:#62584e;text-decoration:underline;text-underline-offset:3px}
+.rokaro-consent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.rokaro-consent-actions button{appearance:none;min-height:44px;padding:10px 8px;border:1px solid #1c1c1c;border-radius:3px;background:transparent;color:#1c1c1c;font:700 13px/1.3 system-ui,Arial,sans-serif;white-space:normal;cursor:pointer}
+.rokaro-consent-actions button:hover,.rokaro-consent-actions button:focus-visible{background:#e5d6c3}
+.rokaro-consent-actions button:focus-visible,.rokaro-privacy-settings:focus-visible,.rokaro-consent a:focus-visible{outline:2px solid #AA3D00;outline-offset:3px}
+.rokaro-privacy-settings{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;font-size:12px;font-weight:700;line-height:1.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rokaro-consent-open{padding-bottom:calc(var(--rokaro-consent-height,280px) + 32px)}
+.rokaro-consent-open .mobile-sticky-cta{bottom:calc(var(--rokaro-consent-height,280px) + 24px)}
+@media(max-width:480px){.rokaro-consent{right:10px;bottom:10px;width:calc(100% - 20px);padding:16px;max-height:calc(100dvh - 20px)}.rokaro-consent-actions{gap:8px}.rokaro-consent-actions button{font-size:12px}}
