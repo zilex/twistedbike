@@ -53,31 +53,59 @@
 
   const modal = document.getElementById('lightbox');
   const modalImg = document.getElementById('lightbox-image');
+  const modalStage = document.getElementById('lightbox-stage');
+  const modalCount = document.getElementById('lightbox-count');
   const photos = Array.from(document.querySelectorAll('[data-gallery]'));
   let selectedPhoto = 0;
+  let openingThumbnail = null;
+  let swipeStart = null;
 
   const showPhoto = index => {
+    if (!photos.length) return;
     selectedPhoto = (index + photos.length) % photos.length;
-    const card = photos[selectedPhoto];
-    const img = card.querySelector('img');
-    modalImg.src = img.src;
-    modalImg.alt = img.alt;
+    const thumbnail = photos[selectedPhoto].querySelector('img');
+    modalImg.src = thumbnail.currentSrc || thumbnail.src;
+    modalImg.alt = thumbnail.alt;
+    modalCount.textContent = `${String(selectedPhoto + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
   };
 
   photos.forEach((card, i) => card.addEventListener('click', () => {
+    openingThumbnail = card;
     showPhoto(i);
-    modal.showModal();
+    if (!modal.open) modal.showModal();
+    modal.querySelector('.lightbox-close').focus({ preventScroll: true });
   }));
 
   modal.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(selectedPhoto - 1));
   modal.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(selectedPhoto + 1));
   modal.querySelector('.lightbox-close').addEventListener('click', () => modal.close());
-  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  modal.addEventListener('click', e => {
+    if (e.target === modal || e.target === modalStage) modal.close();
+  });
   modal.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); showPhoto(selectedPhoto + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); showPhoto(selectedPhoto - 1); }
   });
-  modal.addEventListener('close', () => modalImg.removeAttribute('src'));
+
+  // Na mobitelu se fotografije listaju prirodnim potezom prsta.
+  modalStage.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { swipeStart = null; return; }
+    swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  modalStage.addEventListener('touchend', e => {
+    if (!swipeStart || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - swipeStart.x;
+    const dy = e.changedTouches[0].clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      showPhoto(selectedPhoto + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+  modalStage.addEventListener('touchcancel', () => { swipeStart = null; });
+  modal.addEventListener('close', () => {
+    modalImg.removeAttribute('src');
+    openingThumbnail?.focus({ preventScroll: true });
+  });
 
   // Hero video nema audio zapis ni izvorne kontrole. Na manjim ekranima učitava se manja datoteka.
   const video = document.getElementById('rokaro-video');
