@@ -17,9 +17,9 @@
 <meta content="https://twistedbike.hr/rokaro/assets/og-rokaro.webp" property="og:image"/>
 <link href="assets/rokaro-logo.png" rel="icon" type="image/png"/>
 <link as="image" fetchpriority="high" href="assets/rokaro-video-poster.webp" rel="preload"/>
-<link href="styles.css?v=20261127b" rel="stylesheet"/>
+<link href="styles.css?v=20261201-fullscreen1" rel="stylesheet"/>
 <script defer="" src="galerija.js"></script>
-<script defer="" src="script.js?v=20261127c"></script>
+<script defer="" src="script.js?v=20261201-fullscreen1"></script>
 </head>
 <body>
 <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -196,6 +196,16 @@
 <div class="container footer-bottom"><span>© <span id="copyright-year">2026</span> ROKARO</span><span>Male dimenzije. Velike avanture.</span></div>
 </footer>
 <a class="mobile-sticky-cta" data-cta="mobile-sticky" href="#kontakt" id="sticky-cta">ZATRAŽITE PONUDU <span aria-hidden="true">↗</span></a>
-<dialog aria-label="Galerija ROKARO fotografija" class="lightbox" id="lightbox"><button aria-label="Zatvori fotografiju" class="lightbox-close" type="button">Zatvori ✕</button><button aria-label="Prethodna fotografija" class="lightbox-arrow lightbox-prev" type="button">‹</button><img alt="" id="lightbox-image" src=""/><button aria-label="Sljedeća fotografija" class="lightbox-arrow lightbox-next" type="button">›</button></dialog>
+<dialog aria-label="ROKARO – pregled fotografija preko cijelog zaslona" aria-modal="true" class="lightbox" id="lightbox">
+  <div class="lightbox-stage" id="lightbox-stage">
+    <img alt="" class="lightbox-image" draggable="false" id="lightbox-image"/>
+  </div>
+  <div class="lightbox-toolbar">
+    <span aria-live="polite" class="lightbox-count" id="lightbox-count"></span>
+    <button aria-label="Zatvori galeriju" class="lightbox-close" type="button">×</button>
+  </div>
+  <button aria-label="Prethodna fotografija" class="lightbox-arrow lightbox-prev" type="button">‹</button>
+  <button aria-label="Sljedeća fotografija" class="lightbox-arrow lightbox-next" type="button">›</button>
+</dialog>
 </body>
 </html>
