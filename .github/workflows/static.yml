@@ -1,59 +1,55 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# IndexNow is independent from GitHub Pages publishing.
+# The built-in "pages build and deployment" workflow is the only publisher.
+name: IndexNow after Pages deployment
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   actions: read
-  pages: write
-  id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Skip obsolete revisions on rapid successive pushes. The next successful
+# IndexNow run compares against the last successful revision.
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: indexnow-main
+  cancel-in-progress: true
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-
-  # Independent post-deploy notification: a failure does not undo Pages.
   indexnow:
-    needs: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Checkout deployed revision
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Validate and submit changed URLs
+
+      - name: Wait for successful GitHub Pages deployment of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 72); do
+            state="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=100" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment")] | if any(.[]; .conclusion == "success") then "success" elif length == 0 or any(.[]; .status != "completed") then "pending" else "failed" end')"
+            if [ "$state" = "success" ]; then
+              echo "GitHub Pages deployed $GITHUB_SHA successfully."
+              exit 0
+            fi
+            if [ "$state" = "failed" ]; then
+              echo "::error::GitHub Pages build/deploy did not succeed for $GITHUB_SHA"
+              exit 1
+            fi
+            echo "Waiting for Pages deployment of $GITHUB_SHA ($attempt/72)"
+            sleep 10
+          done
+          echo "::error::Timed out waiting for successful GitHub Pages deployment"
+          exit 1
+
+      - name: Validate and submit changed URLs to IndexNow
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/indexnow.py
