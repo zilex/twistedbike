@@ -1,4 +1,4 @@
-/* Zajedničke ROKARO društvene poveznice. Otključati tek nakon provjere stvarnih URL-ova. */
+/* Zajedničke ROKARO društvene poveznice. */
 .rokaro-social-links[hidden]{display:none!important}
 .site-footer .rokaro-social-links,.footer .rokaro-social-links{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;
@@ -19,5 +19,6 @@
 .rokaro-social-links a:focus-visible{outline:2px solid #DC5705;outline-offset:3px}
 @media(max-width:480px){.site-footer .rokaro-social-links,.footer .rokaro-social-links{gap:9px 18px}}
 
-/* Footer nav na glavnoj i pravnim stranicama mora dijeliti centriranje .container. */
-.site-footer .rokaro-social-links.container{margin-inline:auto}
+/* The wrapper owns centering; keep this nav width within it. */
+.site-footer .rokaro-social-container{margin-inline:auto}
+.site-footer .rokaro-social-container .rokaro-social-links{width:100%;box-sizing:border-box}
