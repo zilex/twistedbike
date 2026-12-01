@@ -35,7 +35,8 @@
     card.setAttribute('aria-label', `Povećaj fotografiju ${index + 1}`);
     const picture = document.createElement('img');
     picture.src = source;
-    picture.alt = `ROKARO galerija, fotografija ${index + 1}`;
+    picture.alt = window.ROKARO_FOTO_OPISI?.[source] || `ROKARO galerija, fotografija ${index + 1}`;
+    card.setAttribute('aria-label', `Povećaj fotografiju: ${picture.alt}`);
     picture.loading = 'lazy';
     picture.decoding = 'async';
     card.appendChild(picture);
