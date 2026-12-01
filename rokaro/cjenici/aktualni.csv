@@ -1,0 +1,11 @@
+Naziv usluge;Maloprodajna cijena;Poseban oblik prodaje usluga (DA/NE);Bazna cijena usluge
+RC vožnja – 5 minuta;3,00;NE;3,00
+RC vožnja – 10 minuta;5,00;NE;5,00
+RC vožnja – 15 minuta;8,00;NE;8,00
+Rođendan Standard – 2 sata, ponedjeljak – petak;120,00;NE;120,00
+Rođendan Standard – 2 sata, subota i nedjelja;140,00;NE;140,00
+Rođendan Premium – 3 sata, ponedjeljak – petak;170,00;NE;170,00
+Rođendan Premium – 3 sata, subota i nedjelja;190,00;NE;190,00
+Rođendan Ultimate – 5 sati, ponedjeljak – petak;270,00;NE;270,00
+Rođendan Ultimate – 5 sati, subota i nedjelja;290,00;NE;290,00
+Prijevoz za rođendane – dodatni povratni kilometar iznad uključenih 50 km u jednom smjeru;0,50;NE;0,50
