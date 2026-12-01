@@ -2,7 +2,7 @@
 .rokaro-social-links[hidden]{display:none!important}
 .site-footer .rokaro-social-links,.footer .rokaro-social-links{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;
-  padding:15px 0 18px;margin:0;
+  padding:15px 0 18px;margin-block:0;
   border-top:1px solid rgba(126,107,87,.3)
 }
 .rokaro-social-label{
@@ -18,3 +18,6 @@
 .rokaro-social-links a:hover,.rokaro-social-links a:focus-visible{color:#DC5705}
 .rokaro-social-links a:focus-visible{outline:2px solid #DC5705;outline-offset:3px}
 @media(max-width:480px){.site-footer .rokaro-social-links,.footer .rokaro-social-links{gap:9px 18px}}
+
+/* Footer nav na glavnoj i pravnim stranicama mora dijeliti centriranje .container. */
+.site-footer .rokaro-social-links.container{margin-inline:auto}
