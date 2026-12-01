@@ -758,3 +758,11 @@ dialog.lightbox::backdrop{background:rgba(0,0,0,.94);backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){
   .lightbox .lightbox-image{transition:none}
 }
+
+/* ROKARO: visible links to published service pages. */
+.event-row .event-service-link{display:block;width:fit-content;max-width:100%;margin-top:8px;color:var(--orange-ink,#AA3D00);font-size:13px;font-weight:800;line-height:1.45;text-decoration:underline;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere}
+.event-row .event-service-link:hover,.event-row .event-service-link:focus-visible,.site-footer .footer-services a:hover,.site-footer .footer-services a:focus-visible{color:var(--orange-hover,#B84904)}
+.site-footer .footer-services{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;padding:0 0 19px}
+.site-footer .footer-services strong{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:850}
+.site-footer .footer-services a{color:var(--orange-ink,#AA3D00);font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:480px){.site-footer .footer-services{flex-direction:column;align-items:flex-start;gap:7px}}
