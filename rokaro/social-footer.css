@@ -1,0 +1,20 @@
+/* Zajedničke ROKARO društvene poveznice. Otključati tek nakon provjere stvarnih URL-ova. */
+.rokaro-social-links[hidden]{display:none!important}
+.site-footer .rokaro-social-links,.footer .rokaro-social-links{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;
+  padding:15px 0 18px;margin:0;
+  border-top:1px solid rgba(126,107,87,.3)
+}
+.rokaro-social-label{
+  font-size:11px;letter-spacing:.085em;text-transform:uppercase;
+  font-weight:800;color:inherit;opacity:.76
+}
+.rokaro-social-links a{
+  display:inline-flex;align-items:center;gap:6px;margin:0;
+  color:inherit;font-size:13px;font-weight:750;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:#DC5705;transition:color .15s
+}
+.rokaro-social-links a:hover,.rokaro-social-links a:focus-visible{color:#DC5705}
+.rokaro-social-links a:focus-visible{outline:2px solid #DC5705;outline-offset:3px}
+@media(max-width:480px){.site-footer .rokaro-social-links,.footer .rokaro-social-links{gap:9px 18px}}
