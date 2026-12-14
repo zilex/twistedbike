@@ -9,3 +9,44 @@
 /* EDU steering comparison and external teaching resource */
 .steering-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}.steering-card{min-width:0;background:#f1f3ee;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:18px}.steering-card.steering-reversed{background:#f8efec}.steering-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.steering-heading span{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--muted)}.steering-reversed .steering-heading span{color:var(--red)}.steering-card img{width:100%;max-width:400px;margin-inline:auto;aspect-ratio:400/336;object-fit:contain;border-radius:5px}.steering-card figcaption{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:12px;font-weight:650}.steering-card figcaption strong{color:var(--red)}.steering-context{margin:12px 0 24px}.ted-resource{margin-top:16px}.ted-resource .button{width:100%}.ted-resource p{margin-top:8px;font-size:12px}
 @media(max-width:700px){.steering-comparison{grid-template-columns:minmax(0,1fr);gap:12px}.steering-card{padding:14px}.steering-heading h3{font-size:18px}.steering-card figcaption{font-size:14px}}
+
+/* Consistent responsive layout for the photographic and interactive comparisons. */
+.photo-demonstrator{margin-bottom:20px}
+.photo-demonstrator .steering-comparison{margin-top:0;gap:16px;align-items:stretch}
+.photo-demonstrator .steering-card{display:flex;flex-direction:column;align-items:stretch;padding:clamp(12px,2vw,22px);text-align:left}
+.steering-heading{flex-wrap:wrap;gap:6px 12px;min-height:44px}
+.steering-card img{width:100%;max-width:480px;aspect-ratio:400/336;object-fit:contain;align-self:center}
+.steering-card figcaption{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center;line-height:1.45}
+.steering-card figcaption span,.steering-card figcaption strong{padding:9px 5px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.photo-demonstrator .steering-context{margin:18px 0 0;max-width:none}
+.hero,.section-intro,.study-grid,.split,.footer-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.footer-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
+.section-intro>*,.study-grid>*,.diagram-grid>*,.audience-grid>*,.concept-grid>*,.contribution>*{min-width:0}
+.reference h3,.reference p,.footer p,.contact-detail{overflow-wrap:anywhere}
+@media(min-width:701px) and (max-width:1050px){
+  .wrap{width:calc(100% - 48px)}
+  .section{padding-block:58px}
+  .section-intro,.study-grid,.split{gap:28px}
+}
+@media(min-width:560px) and (max-width:700px){
+  .photo-demonstrator .steering-comparison,.diagram-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steering-heading{min-height:48px}
+  .steering-card figcaption{grid-template-columns:1fr;gap:0}
+  .diagram h3{flex-wrap:wrap}
+}
+@media(max-width:700px){
+  .hero,.section-intro,.study-grid,.split,.footer-row{grid-template-columns:minmax(0,1fr)}
+  .photo-demonstrator{margin-bottom:14px}
+  .photo-demonstrator .steering-context{margin-top:14px}
+  .section-intro h2{max-width:none}
+}
+@media(max-width:559px){
+  .photo-demonstrator .steering-comparison,.diagram-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .steering-heading{min-height:0}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 28px)}
+  .concept-grid{grid-template-columns:minmax(0,1fr)}
+  .toggle:not([hidden]){width:100%}
+  .toggle button{flex:1 1 125px}
+}
