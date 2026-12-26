@@ -12,3 +12,10 @@
 .rokaro-consent-open{padding-bottom:calc(var(--rokaro-consent-height,280px) + 32px)}
 .rokaro-consent-open .mobile-sticky-cta{bottom:calc(var(--rokaro-consent-height,280px) + 24px)}
 @media(max-width:480px){.rokaro-consent{right:10px;bottom:10px;width:calc(100% - 20px);padding:16px;max-height:calc(100dvh - 20px)}.rokaro-consent-actions{gap:8px}.rokaro-consent-actions button{font-size:12px}}
+/* First-visit disclosure follows the hero in normal flow instead of overlaying its actions. */
+.qr-conversion .rokaro-consent:not(.rokaro-consent-floating){position:relative;inset:auto;max-width:none;width:100%;max-height:none;overflow:visible;margin:0;border:0;border-bottom:1px solid #d8c2a0;border-radius:0;box-shadow:none;padding:14px max(16px,calc((100% - 1210px)/2))}
+.qr-conversion .rokaro-consent:not(.rokaro-consent-floating) h2{font-size:16px;margin-bottom:4px}
+.qr-conversion .rokaro-consent:not(.rokaro-consent-floating) p{font-size:13px;line-height:1.4;margin-bottom:5px}
+.qr-conversion .rokaro-consent:not(.rokaro-consent-floating) .rokaro-consent-actions{max-width:440px;margin-top:8px;gap:8px}
+.qr-conversion.rokaro-consent-open{padding-bottom:0}
+.qr-conversion .rokaro-consent-floating{bottom:max(10px,env(safe-area-inset-bottom))}

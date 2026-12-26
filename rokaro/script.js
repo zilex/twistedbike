@@ -8,15 +8,18 @@
     menu.setAttribute('aria-label', 'Otvori izbornik');
   };
 
-  menu.addEventListener('click', () => {
+  menu.addEventListener('click', e => {
     const next = !nav.classList.contains('open');
     nav.classList.toggle('open', next);
     menu.setAttribute('aria-expanded', String(next));
     menu.setAttribute('aria-label', next ? 'Zatvori izbornik' : 'Otvori izbornik');
+    if (next && e.detail === 0) nav.querySelector('a')?.focus();
   });
 
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  document.querySelector('.header-cta')?.addEventListener('click', closeMenu);
+  document.addEventListener('focusin', e => { if (!e.target.closest('.site-header') && nav.classList.contains('open')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
   window.addEventListener('resize', () => { if (window.innerWidth > 1060) closeMenu(); });
 
   document.getElementById('copyright-year').textContent = String(new Date().getFullYear());
@@ -166,19 +169,4 @@
   // Na iOS-u autoplay ponekad ne pokrene učitavanje; korisnik uvijek ima gumb za reprodukciju.
   startVideo();
 
-  const sticky = document.getElementById('sticky-cta');
-  const contact = document.getElementById('kontakt');
-  const updateSticky = () => {
-    const isMobile = window.innerWidth <= 760;
-    const heroPassed = document.querySelector('.hero').getBoundingClientRect().bottom < 130;
-    const galleryBox = document.getElementById('galerija').getBoundingClientRect();
-    const galleryVisible = galleryBox.top < window.innerHeight * 0.9 && galleryBox.bottom > 110;
-    const box = contact.getBoundingClientRect();
-    const contactVisible = box.top < window.innerHeight && box.bottom > 100;
-    // Keep the CTA visible throughout the page, but hide it while the gallery or contact area is on screen.
-    sticky.classList.toggle('visible', isMobile && heroPassed && !galleryVisible && !contactVisible);
-  };
-  window.addEventListener('scroll', updateSticky, { passive: true });
-  window.addEventListener('resize', updateSticky);
-  updateSticky();
 })();

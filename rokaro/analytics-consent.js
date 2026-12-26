@@ -42,8 +42,8 @@ function stop(){
  if(started&&typeof window.gtag==='function')window.gtag('consent','update',DENIED);
  clearCookies();if(started)location.reload();
 }
-function close(){banner.hidden=true;document.body.classList.remove('rokaro-consent-open');if(focusBefore&&focusBefore.isConnected)focusBefore.focus();focusBefore=null;manage.setAttribute('aria-expanded','false');}
-function show(focus){focusBefore=focus?document.activeElement:null;banner.hidden=false;document.body.classList.add('rokaro-consent-open');manage.setAttribute('aria-expanded','true');if(focus)banner.querySelector('button').focus();}
+function close(){banner.hidden=true;banner.classList.remove('rokaro-consent-floating');document.body.classList.remove('rokaro-consent-open');if(focusBefore&&focusBefore.isConnected)focusBefore.focus();focusBefore=null;manage.setAttribute('aria-expanded','false');}
+function show(focus){focusBefore=focus?document.activeElement:null;banner.classList.toggle('rokaro-consent-floating',!!focus);banner.hidden=false;document.body.classList.add('rokaro-consent-open');manage.setAttribute('aria-expanded','true');if(focus)banner.querySelector('button').focus();}
 function choose(v){choice=v;save(v);if(v==='granted')start();else stop();close();}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;}
 function ui(){
@@ -52,14 +52,14 @@ function ui(){
  const link=el('a','rokaro-consent-privacy','Politika privatnosti');link.href='/rokaro/privatnost/#web';
  const actions=el('div','rokaro-consent-actions'),reject=el('button','','Odbij analitiku'),accept=el('button','','Prihvati analitiku');
  reject.type=accept.type='button';reject.addEventListener('click',()=>choose('denied'));accept.addEventListener('click',()=>choose('granted'));
- actions.append(reject,accept);banner.append(h,p,link,actions);document.body.appendChild(banner);
+ actions.append(reject,accept);banner.append(h,p,link,actions);const hero=document.querySelector(".qr-conversion main .hero");if(hero)hero.after(banner);else document.body.appendChild(banner);
  manage=el('button','rokaro-privacy-settings','Postavke privatnosti');manage.type='button';manage.setAttribute('aria-controls',banner.id);manage.setAttribute('aria-expanded','false');manage.addEventListener('click',()=>show(true));
  const f=document.querySelector('footer');(f&&(f.querySelector('.footer-legal')||f.querySelector('nav[aria-label="Poveznice i pravne informacije"]')||f.querySelector('.container')||f)||document.body).appendChild(manage);
  if(typeof ResizeObserver==='function')new ResizeObserver(()=>document.documentElement.style.setProperty('--rokaro-consent-height',banner.hidden?'0px':Math.ceil(banner.getBoundingClientRect().height)+'px')).observe(banner);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!banner.hidden&&choice!==null)close();});
 }
 function position(a){
- if(['mobile-menu','header','hero-primary','hero-secondary','pdf-download','mobile-sticky'].includes(a.dataset.cta))return a.dataset.cta;
+ if(['mobile-menu','header','hero-primary','hero-secondary','hero-messenger','hero-price','hero-shortcut','pdf-download','mobile-sticky'].includes(a.dataset.cta))return a.dataset.cta;
  for(const [s,n] of [['footer','footer'],['header','header'],['#kontakt','contact'],['.hero','hero'],['.package','birthday_package'],['#suradnja','partnership'],['#format','format'],['#dogadanja','events']])if(a.closest(s))return n;
  return 'content';
 }
@@ -70,7 +70,10 @@ function trackLink(e){
  if(/^mailto:/i.test(raw))return send('email_click',p);
  if(/^tel:/i.test(raw))return send('phone_click',p);
  let u;try{u=new URL(raw,location.href);}catch(_){return;}
+ if(u.origin==='https://m.me'&&u.pathname==='/rokaro.info')return send('messenger_click',p);
  if(u.origin!==location.origin)return;
+ if(a.dataset.cta==='hero-shortcut'&&['rodendani','family_day','agencije'].includes(a.dataset.service)){p.service_name=a.dataset.service;return send('service_shortcut_click',p);}
+ if(a.dataset.cta==='hero-price')return send('birthday_price_click',p);
  if(/\/ROKARO_B2B_Prezentacija\.pdf$/i.test(u.pathname))return send('b2b_pdf_click',p);
  const card=a.closest('.package');
  if(card&&path(location.pathname)==='/rokaro/rodendani/'&&u.hash==='#kontakt'){
