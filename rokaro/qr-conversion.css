@@ -1,0 +1,105 @@
+/* QR conversion: existing ROKARO visual system; no new dependencies. */
+.qr-conversion .qr-contact-actions{min-width:0}
+.qr-conversion .qr-contact-actions h2{margin:8px 0 6px;font-size:clamp(29px,4vw,48px);line-height:1.08;letter-spacing:-.04em}
+.qr-conversion .qr-contact-intro{font-size:15px;line-height:1.4;margin:0 0 15px;color:#e0d8cd}
+.qr-conversion .qr-contact-links{display:grid;gap:8px}
+.qr-conversion .qr-contact-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:10px 15px;border:1px solid #927d69;border-radius:3px;background:#302b27;color:#fff;text-decoration:none;line-height:1.3}
+.qr-conversion .qr-contact-link strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.015em}
+.qr-conversion .qr-contact-link small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:#e7d8c6;overflow-wrap:anywhere}
+.qr-conversion .qr-contact-link>span:last-child{font-size:20px;color:#ffad75}
+.qr-conversion .qr-contact-link:hover{background:#47382b;border-color:#ffad75}
+.qr-conversion .qr-contact-link:focus-visible{outline:3px solid #ffad75;outline-offset:3px}
+.qr-conversion .qr-contact-messenger{background:#f2e9dc;border-color:#f2e9dc;color:#1c1c1c}
+.qr-conversion .qr-contact-messenger small{color:#55473a}
+.qr-conversion .qr-contact-messenger>span:last-child{color:#a63d00}
+.qr-conversion .qr-contact-messenger:hover{background:#fff8ec;color:#1c1c1c}
+.qr-conversion .qr-contact-messenger:focus-visible{outline:3px solid #ffad75}
+.qr-conversion .qr-contact-copy h2,.qr-conversion .contact-copy h3{font-size:clamp(26px,3vw,39px);line-height:1.12;margin:12px 0 16px}
+.qr-service .contact .qr-contact-messenger{color:#1c1c1c}
+.qr-service .qr-service-contact{align-items:start}
+.qr-conversion #kontakt{scroll-margin-block-start:4px}
+.qr-home .header-cta,.qr-home .hero-cinema .button-primary{background:#b74400;border-color:#b74400;color:#fff}
+.qr-home .header-cta:hover,.qr-home .hero-cinema .button-primary:hover{background:#9e3b00;border-color:#9e3b00}
+.qr-home .header-cta{min-height:44px}
+.qr-home .main-nav a{min-height:44px;display:flex;align-items:center}
+.qr-home .hero-cinema-copy{max-width:780px}
+.qr-home .hero-cinema h1{font-size:clamp(48px,6.1vw,88px);margin:18px 0}
+.qr-home .hero-price{display:block;width:fit-content;max-width:100%;margin:0 0 14px;padding:8px 12px;border-left:3px solid #ff914a;background:#171512b8;color:#fff;line-height:1.3;text-decoration:none}
+.qr-home .hero-price strong{display:block;font-size:clamp(21px,2.4vw,28px);font-weight:850;letter-spacing:-.02em}
+.qr-home .hero-price span{display:block;font-size:13px;color:#f5e6d7;margin-top:3px;text-decoration:underline;text-underline-offset:2px}
+.qr-home .hero-cinema .hero-actions{display:flex;flex-direction:row;align-items:stretch!important;gap:10px}
+.qr-home .hero-cinema .hero-actions .button{width:auto;min-height:48px;padding:12px 18px;font-size:14px;letter-spacing:0;gap:8px;text-transform:none;justify-content:center;text-align:center}
+.qr-home .hero-messenger{border:1px solid #ded4c8;background:#171512b8;color:#fff}
+.qr-home .hero-messenger:hover{background:#42352c}
+.qr-home .hero-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:620px;margin-top:10px}
+.qr-home .hero-shortcuts a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:10px 12px;border:1px solid #ffffff85;border-radius:3px;color:#fff;background:#171512b8;font-size:14px;font-weight:750;line-height:1.25;text-decoration:none}
+.qr-home .hero-shortcuts a:hover{background:#42352c}
+.qr-home .hero-shortcuts a span{color:#ffad75}
+.qr-home .hero-cinema .hero-mini{margin-top:16px}
+.qr-home .hero-cinema-scroll{display:inline-flex;align-items:center;min-height:44px}
+.qr-home .hero-video-button{min-height:44px}
+.qr-home .hero-cinema a:focus-visible,.qr-home .hero-cinema button:focus-visible{outline:3px solid #ffad75;outline-offset:3px}
+.qr-home .event-row .event-service-link{display:flex;align-items:center;min-height:44px;padding-block:5px}
+.qr-home .event-row .event-symbol{min-width:44px;min-height:44px}
+.qr-home .event-row h3 a{display:inline-block;min-height:44px;padding-block:5px}
+.qr-home .contact-grid-direct{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.qr-home .qr-contact-actions{grid-column:2;grid-row:1}
+.qr-home .contact-copy{grid-column:1;grid-row:1}
+.qr-service .qr-contact-actions{grid-column:2;grid-row:1}
+.qr-service .qr-contact-copy{grid-column:1;grid-row:1}
+.qr-home .footer-bottom{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+@media(max-width:1060px){
+  .qr-home .header-layout{gap:8px}
+  .qr-home .header-cta{display:flex;min-height:44px;padding:7px 10px;gap:5px;font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap;margin-left:auto}
+  .qr-home .header-cta span{font-size:14px}
+  .qr-home .menu-toggle{margin-left:0;flex:none;width:44px;height:44px}
+  .qr-home .main-nav{top:100%;max-height:calc(100dvh - 74px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:760px){
+  html:has(.qr-conversion){scroll-padding-top:80px}
+  .qr-home .site-header{height:64px}
+  .qr-home .header-layout{width:calc(100% - 24px)}
+  .qr-home .brand{width:clamp(102px,31vw,150px)}
+  .qr-home .main-nav{max-height:calc(100dvh - 64px)}
+  .qr-home .hero-cinema{min-height:0;overflow:clip}
+  .qr-home .hero-cinema-content{min-height:0;padding:24px 0 10px;justify-content:flex-start}
+  .qr-home .hero-cinema-copy{margin:0 0 8px;max-width:100%}
+  .qr-home .hero-cinema-shade{background:linear-gradient(90deg,rgba(14,10,7,.91),rgba(14,10,7,.68)),linear-gradient(0deg,#15120fe0,transparent 60%)}
+  .qr-home .hero-cinema h1{font-size:clamp(32px,8.5vw,53px);line-height:1.02;margin:12px 0}
+  .qr-home .hero-cinema .hero-claim{font-size:17px;line-height:1.35;margin-bottom:8px}
+  .qr-home .hero-cinema .hero-description{font-size:15px;line-height:1.4;margin-bottom:12px}
+  .qr-home .hero-price{margin-bottom:10px;padding-block:6px}
+  .qr-home .hero-price span{font-size:12px}
+  .qr-home .hero-cinema .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .qr-home .hero-cinema .hero-actions .button{min-height:48px;padding:9px 7px;font-size:13px;width:100%;gap:4px}
+  .qr-home .hero-cinema .hero-actions .button span{font-size:14px}
+  .qr-home .hero-shortcuts{gap:6px;margin-top:8px}
+  .qr-home .hero-shortcuts a{min-height:54px;padding:7px;font-size:12px;gap:3px}
+  .qr-home .hero-cinema .hero-mini{font-size:11px;line-height:1.4;margin-top:10px}
+  .qr-home .hero-cinema-bottom{min-height:44px;padding:5px 0 0;gap:8px}
+  .qr-home .hero-video-button{font-size:11px;min-height:44px}
+  .qr-home .section-contact,.qr-service .contact{padding-top:20px;padding-bottom:42px}
+  .qr-home .contact-grid-direct,.qr-service .qr-service-contact{grid-template-columns:1fr;gap:25px}
+  .qr-home .qr-contact-actions,.qr-home .contact-copy,.qr-service .qr-contact-actions,.qr-service .qr-contact-copy{grid-column:auto;grid-row:auto}
+  .qr-conversion .qr-contact-link{min-height:58px;padding:9px 12px}
+  .qr-conversion .qr-contact-actions h2{font-size:30px}
+  .qr-home .event-row .event-symbol{min-width:40px}
+}
+@media (max-width:360px){
+  .qr-home .hero-cinema-content{padding-top:18px}
+  .qr-home .hero-cinema-eyebrow{font-size:9px;gap:8px}
+}
+/* Avoid a long animated trip through lazy-loaded sections on an enquiry tap. */
+html:has(.qr-conversion){scroll-behavior:auto}
+@media(min-width:761px){
+  .qr-home .hero-cinema{min-height:calc(100svh - 87px)}
+  .qr-home .hero-cinema-content{padding-top:28px;padding-bottom:14px;justify-content:center}
+  .qr-home .hero-cinema-copy{margin-bottom:18px}
+  .qr-home .hero-cinema h1{font-size:clamp(48px,5.5vw,76px);margin:14px 0}
+  .qr-home .hero-cinema .hero-description{margin-bottom:12px}
+  .qr-home .hero-cinema .hero-claim{margin-bottom:8px}
+  .qr-home .hero-cinema-bottom{padding-top:7px;min-height:48px}
+}
+@media(max-width:800px){
+ .qr-home .event-row{grid-template-columns:25px minmax(0,1fr) 44px}
+}

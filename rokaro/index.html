@@ -17,9 +17,9 @@
 <meta content="https://twistedbike.hr/rokaro/assets/og-rokaro.webp" property="og:image"/>
 <link href="assets/rokaro-logo.png" rel="icon" type="image/png"/>
 <link as="image" fetchpriority="high" href="assets/rokaro-video-poster.webp" rel="preload"/>
-<link href="styles.css?v=20261201-services1" rel="stylesheet"/>
+<link href="styles.css?v=20261226-qr1" rel="stylesheet"/>
 <script defer="" src="galerija.js?v=20261201-seo1"></script>
-<script defer="" src="script.js?v=20261201-seo1"></script>
+<script defer="" src="script.js?v=20261226-qr1"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,25 +200,26 @@
 }
 </script>
 
-<link rel="stylesheet" href="analytics-consent.css?v=20261201-1">
-<script defer src="analytics-consent.js?v=20261201-1"></script>
+<link rel="stylesheet" href="analytics-consent.css?v=20261226-qr1">
+<script defer src="analytics-consent.js?v=20261226-qr1"></script>
 <link rel="stylesheet" href="social-footer.css?v=20261201-3">
+<link rel="stylesheet" href="qr-conversion.css?v=20261226-qr1">
 </head>
-<body>
+<body class="qr-conversion qr-home">
 <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
 <header class="site-header" id="vrh">
 <div class="container header-layout">
 <a aria-label="ROKARO — na vrh stranice" class="brand" href="#vrh"><img alt="ROKARO — Mobilna RC off-road arena" height="248" src="assets/rokaro-logo.png" width="788"/></a>
 <nav aria-label="Glavna navigacija" class="main-nav" id="main-nav">
-<a href="#video">Video</a>
-<a href="#iskustvo">Iskustvo</a>
-<a href="#kako">Kako funkcionira</a>
+<a href="rodendani/">Rođendani</a>
+<a href="family-day/">Family Day</a>
+<a href="za-agencije/">Za agencije</a>
 <a href="#dogadanja">Događanja</a>
 <a href="#galerija">Galerija</a>
 <a href="#informacije">Informacije</a>
-<a href="#kontakt">Kontakt</a>
-<a class="nav-mobile-cta" data-cta="mobile-menu" href="#kontakt">Zatražite ponudu ↗</a></nav>
-<a class="button button-primary header-cta" data-cta="header" href="#kontakt">Zatražite ponudu <span aria-hidden="true">↗</span></a>
+<a href="#kako">Kako funkcionira</a>
+</nav>
+<a class="button button-primary header-cta" data-cta="header" href="#kontakt">Zatražite ponudu <span aria-hidden="true">→</span></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Otvori izbornik" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
 </div>
 </header>
@@ -236,13 +237,19 @@
   <div class="hero-cinema-copy">
     <span class="hero-cinema-eyebrow"><span class="hero-cinema-dot"></span> ROKARO / MALA ARENA. VELIKA AVANTURA.</span>
     <h1 id="hero-title">MOBILNA ZABAVA<br/><em>ZA VAŠ EVENT.</em></h1>
-    <p class="hero-claim">Interaktivna RC off-road atrakcija za djecu i odrasle.</p>
-    <p class="hero-description">Za dječje rođendane, Family Day, korporativna događanja i manifestacije. Dolazimo na vašu lokaciju s kompletnom opremom i operaterom.</p>
-    <div class="hero-actions"><a class="button button-primary" data-cta="hero-primary" href="#kontakt">Zatražite ponudu <span aria-hidden="true">↗</span></a><a class="hero-secondary-link" data-cta="hero-secondary" href="#galerija">Istražite galeriju <span aria-hidden="true">→</span></a></div>
+    <p class="hero-claim">Djeca i odrasli upravljaju malim terencima kroz mostove, uspone i prepreke.</p>
+    <p class="hero-description">Dolazimo na vašu lokaciju s mobilnom RC off-road arenom, opremom i operaterom.</p>
+    <a class="hero-price" href="rodendani/#paketi" data-cta="hero-price"><strong>Rođendani od 120 €</strong><span>2 sata · ponedjeljak – petak. Pogledajte pakete →</span></a>
+    <div class="hero-actions"><a class="button button-primary" data-cta="hero-primary" href="#kontakt">Zatražite ponudu <span aria-hidden="true">→</span></a><a class="button hero-messenger" data-cta="hero-messenger" href="https://m.me/rokaro.info">Messenger poruka <span aria-hidden="true">→</span></a></div>
+    <nav class="hero-shortcuts" aria-label="Odaberite vrstu događanja">
+      <a href="rodendani/" data-service="rodendani" data-cta="hero-shortcut">Rođendani i proslave <span aria-hidden="true">→</span></a>
+      <a href="family-day/" data-service="family_day" data-cta="hero-shortcut">Family Day <span aria-hidden="true">→</span></a>
+      <a href="za-agencije/" data-service="agencije" data-cta="hero-shortcut">Za agencije <span aria-hidden="true">→</span></a>
+    </nav>
     <div class="hero-mini"><span>6+ i odrasli</span><span>Indoor / outdoor</span><span>Operater uključen</span></div>
   </div>
   <div class="hero-cinema-bottom">
-    <span class="hero-cinema-scroll">POMAKNITE ZA VIŠE <span aria-hidden="true">↓</span></span>
+    <a class="hero-cinema-scroll" href="#galerija" data-cta="hero-secondary">ISTRAŽITE GALERIJU <span aria-hidden="true">↓</span></a>
     <div class="hero-cinema-playback" id="video-controls" hidden>
       <button class="hero-video-button" id="video-pause" type="button" aria-label="Pauziraj video">Pauziraj <span aria-hidden="true">Ⅱ</span></button>
     </div>
@@ -294,12 +301,12 @@
 <div class="section-topline"><span class="kicker">04 / Događanja</span><span class="section-aside">Fleksibilan format za više tipova angažmana</span></div>
 <div class="intro-row"><h2>INTERAKTIVNE ATRAKCIJE<br/><span>ZA DOGAĐANJA.</span></h2><p>Od dječjih rođendana do korporativnog Family Daya: ROKARO je mobilna zabavna atrakcija za događanja na kojima gosti aktivno sudjeluju.</p></div>
 <div class="event-list">
-<article class="event-row"><span class="event-num">01</span><h3><a href="family-day/">Family Day i korporativna događanja</a></h3><p>Interaktivna aktivnost za djecu zaposlenika i njihove roditelje. ROKARO nadopunjuje program obiteljskog dana tvrtke, dok naš operater samostalno vodi RC vožnje. <a class="event-service-link" href="family-day/">Saznajte više o Family Dayu <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="family-day/" aria-label="Saznajte više o aktivnostima za Family Day">↗</a></article>
-<article class="event-row"><span class="event-num">02</span><h3>Atrakcije za trgovačke centre</h3><p>Dodatni zabavni sadržaj za obiteljske vikende, promotivna događanja i sezonske programe koji posjetiteljima omogućuje aktivno sudjelovanje. <a class="event-service-link" href="eventi/#trgovacki-centri">Saznajte više o atrakcijama za trgovačke centre <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="eventi/#trgovacki-centri" aria-label="Saznajte više o atrakcijama za trgovačke centre">↗</a></article>
-<article class="event-row"><span class="event-num">03</span><h3>Zabavni sadržaji za festivale i sajmove</h3><p>Mobilna atrakcija za gradske manifestacije, festivale, sajmove i adventske programe. Organizirane vožnje za djecu i odrasle uz uključenu opremu i operatera. <a class="event-service-link" href="eventi/#festivali-i-sajmovi">Pogledajte atrakcije za festivale i sajmove <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="eventi/#festivali-i-sajmovi" aria-label="Pogledajte atrakcije za festivale i sajmove">↗</a></article>
-<article class="event-row"><span class="event-num">04</span><h3>Auto-moto i off-road događanja</h3><p>Tematska atrakcija za ljubitelje automobila i terenskih vozila. Posjetitelji se mogu okušati u upravljanju minijaturnim off-road automobilima kroz mostove, uspone i prepreke. <a class="event-service-link" href="eventi/#auto-moto">Saznajte više o auto-moto atrakcijama <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="eventi/#auto-moto" aria-label="Saznajte više o auto-moto atrakcijama">↗</a></article>
-<article class="event-row"><span class="event-num">05</span><h3><a href="rodendani/">Zabava za dječje rođendane</a></h3><p>Originalna aktivnost za dječje rođendane u Osijeku i okolici. Arenu dovozimo u vaše dvorište, dvoranu ili drugi prikladan prostor, gdje djeca od 6 godina uživaju u terenskoj vožnji uz vodstvo operatera. <a class="event-service-link" href="rodendani/">Pogledajte rođendanske pakete <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="rodendani/" aria-label="Saznajte više o zabavi za dječje rođendane">↗</a></article>
-<article class="event-row"><span class="event-num">06</span><h3><a href="za-agencije/">Za event agencije</a></h3><p>Proširite ponudu za svoje klijente mobilnom RC off-road arenom. ROKARO osigurava opremu i operatera te samostalno vodi dogovorenu RC aktivnost. <a class="event-service-link" href="za-agencije/">Pogledajte mogućnosti partnerske suradnje <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="za-agencije/" aria-label="Saznajte više o suradnji s event agencijama">↗</a></article>
+<article class="event-row"><span class="event-num">01</span><h3><a href="rodendani/">Zabava za dječje rođendane</a></h3><p>Originalna aktivnost za dječje rođendane u Osijeku i okolici. Arenu dovozimo u vaše dvorište, dvoranu ili drugi prikladan prostor, gdje djeca od 6 godina uživaju u terenskoj vožnji uz vodstvo operatera. <a class="event-service-link" href="rodendani/">Pogledajte rođendanske pakete <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="rodendani/" aria-label="Saznajte više o zabavi za dječje rođendane">↗</a></article>
+<article class="event-row"><span class="event-num">02</span><h3><a href="family-day/">Family Day i korporativna događanja</a></h3><p>Interaktivna aktivnost za djecu zaposlenika i njihove roditelje. ROKARO nadopunjuje program obiteljskog dana tvrtke, dok naš operater samostalno vodi RC vožnje. <a class="event-service-link" href="family-day/">Saznajte više o Family Dayu <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="family-day/" aria-label="Saznajte više o aktivnostima za Family Day">↗</a></article>
+<article class="event-row"><span class="event-num">03</span><h3><a href="za-agencije/">Za event agencije</a></h3><p>Proširite ponudu za svoje klijente mobilnom RC off-road arenom. ROKARO osigurava opremu i operatera te samostalno vodi dogovorenu RC aktivnost. <a class="event-service-link" href="za-agencije/">Pogledajte mogućnosti partnerske suradnje <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="za-agencije/" aria-label="Saznajte više o suradnji s event agencijama">↗</a></article>
+<article class="event-row"><span class="event-num">04</span><h3>Atrakcije za trgovačke centre</h3><p>Dodatni zabavni sadržaj za obiteljske vikende, promotivna događanja i sezonske programe koji posjetiteljima omogućuje aktivno sudjelovanje. <a class="event-service-link" href="eventi/#trgovacki-centri">Saznajte više o atrakcijama za trgovačke centre <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="eventi/#trgovacki-centri" aria-label="Saznajte više o atrakcijama za trgovačke centre">↗</a></article>
+<article class="event-row"><span class="event-num">05</span><h3>Zabavni sadržaji za festivale i sajmove</h3><p>Mobilna atrakcija za gradske manifestacije, festivale, sajmove i adventske programe. Organizirane vožnje za djecu i odrasle uz uključenu opremu i operatera. <a class="event-service-link" href="eventi/#festivali-i-sajmovi">Pogledajte atrakcije za festivale i sajmove <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="eventi/#festivali-i-sajmovi" aria-label="Pogledajte atrakcije za festivale i sajmove">↗</a></article>
+<article class="event-row"><span class="event-num">06</span><h3>Auto-moto i off-road događanja</h3><p>Tematska atrakcija za ljubitelje automobila i terenskih vozila. Posjetitelji se mogu okušati u upravljanju minijaturnim off-road automobilima kroz mostove, uspone i prepreke. <a class="event-service-link" href="eventi/#auto-moto">Saznajte više o auto-moto atrakcijama <span aria-hidden="true">↗</span></a></p><a class="event-symbol" href="eventi/#auto-moto" aria-label="Saznajte više o auto-moto atrakcijama">↗</a></article>
 </div>
 </div>
 </section>
@@ -353,11 +360,20 @@
 </div>
 </div>
 </section>
-<section class="section section-contact" id="kontakt" aria-labelledby="contact-title">
-  <div class="container contact-grid contact-grid-direct">
-    <div class="contact-copy">
+<section class="section section-contact" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
+  <div class="container contact-grid contact-grid-direct qr-contact">
+    <div class="qr-contact-actions">
       <span class="kicker">08 / Kontakt</span>
-      <h2 id="contact-title">SPREMNI ZA<br/><span>MALU OFF-ROAD AVANTURU?</span></h2>
+      <h2 id="contact-title">Zatražite ponudu.</h2>
+      <p class="qr-contact-intro">Pošaljite datum, lokaciju i vrstu događanja.</p>
+      <div class="qr-contact-links" aria-label="Izravni kontakt">
+        <a class="qr-contact-link qr-contact-messenger" href="https://m.me/rokaro.info" data-contact-link="messenger"><span><strong>Messenger poruka</strong><small>Javite nam se za termin i ponudu</small></span><span aria-hidden="true">→</span></a>
+        <a class="qr-contact-link" href="mailto:rokaro.info@gmail.com?subject=Upit%20za%20ROKARO%20%E2%80%93%20doga%C4%91anje&amp;body=Vrsta%20doga%C4%91anja%3A%0ADatum%20ili%20okvirni%20period%3A%0ALokacija%3A%0APlanirano%20trajanje%3A%0ADodatne%20informacije%3A%0A" data-contact-link="email"><span><strong>Pošaljite e-mail</strong><small>rokaro.info@gmail.com</small></span><span aria-hidden="true">→</span></a>
+        <a class="qr-contact-link" href="tel:+385923431924" data-contact-link="phone"><span><strong>Nazovite nas</strong><small>092 343 1924</small></span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="contact-copy">
+      <h3>Spremni za malu off-road avanturu?</h3>
       <p>Planirate Family Day, festival, auto-moto susret ili rođendan? Javite nam se izravno. Dogovorit ćemo odgovarajući format i pripremiti ponudu.</p>
       <div class="contact-hint">
         <strong>Što nam poslati za ponudu?</strong>
@@ -365,20 +381,6 @@
       </div>
       <p>ROKARO je dostupan za rođendane i događanja na području Osijeka, Slavonije i Baranje. Za korporativne događaje, festivale i angažmane event agencija dostupni smo i na širem području Hrvatske prema dogovoru.</p>
       <p class="contact-origin">Operativna baza: Beli Manastir · Hrvatska</p>
-    </div>
-    <div class="contact-methods" aria-label="Izravni kontakt">
-      <a class="contact-method contact-method-email" href="mailto:rokaro.info@gmail.com?subject=Upit%20za%20ROKARO%20%E2%80%93%20doga%C4%91anje" data-contact-link="email" aria-label="Pošaljite e-mail na rokaro.info@gmail.com">
-        <span class="contact-method-top"><span class="contact-method-label">E-MAIL ZA PONUDU</span><span class="contact-method-icon" aria-hidden="true">↗</span></span>
-        <strong class="contact-method-value">rokaro.info@gmail.com</strong>
-        <span class="contact-method-description">Pošaljite nam detalje događanja</span>
-        <span class="contact-method-cta">POŠALJITE E-MAIL <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="contact-method contact-method-phone" href="tel:+385923431924" data-contact-link="phone" aria-label="Nazovite ROKARO na 092 343 1924">
-        <span class="contact-method-top"><span class="contact-method-label">TELEFON ZA DOGOVOR</span><span class="contact-method-icon" aria-hidden="true">↗</span></span>
-        <strong class="contact-method-value">092 343 1924</strong>
-        <span class="contact-method-description">Za izravne informacije o angažmanu</span>
-        <span class="contact-method-cta">NAZOVITE NAS <span aria-hidden="true">→</span></span>
-      </a>
     </div>
   </div>
 </section>
@@ -396,7 +398,6 @@
 </div>
 <div class="container footer-bottom"><span>© <span id="copyright-year">2026</span> ROKARO</span><span>Male dimenzije. Velike avanture.</span></div>
 </footer>
-<a class="mobile-sticky-cta" data-cta="mobile-sticky" href="#kontakt" id="sticky-cta">ZATRAŽITE PONUDU <span aria-hidden="true">↗</span></a>
 <dialog aria-label="ROKARO – pregled fotografija preko cijelog zaslona" aria-modal="true" class="lightbox" id="lightbox">
   <div class="lightbox-stage" id="lightbox-stage">
     <img alt="" class="lightbox-image" draggable="false" id="lightbox-image"/>
