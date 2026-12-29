@@ -104,7 +104,7 @@ html:has(.qr-conversion){scroll-behavior:auto}
  .qr-home .event-row{grid-template-columns:25px minmax(0,1fr) 44px}
 }
 
-/* Mobile hero: let the arena be seen, with one primary action and a useful price. */
+/* Mobile hero: cinematic background, less copy and one clear primary action. */
 .qr-home .hero-mobile-summary,.qr-home .mobile-service-nav{display:none}
 @media (max-width:760px){
   .qr-home .site-header{height:60px}
@@ -113,11 +113,11 @@ html:has(.qr-conversion){scroll-behavior:auto}
   .qr-home .header-cta{display:none}
   .qr-home .menu-toggle{margin-left:auto;border:0;padding:10px}
   .qr-home .main-nav{max-height:calc(100dvh - 60px)}
-  .qr-home .hero-cinema{--hero-media-height:clamp(168px,48vw,285px);background:#1c1c1c}
-  .qr-home .hero-cinema-media{height:var(--hero-media-height);bottom:auto}
-  .qr-home .hero-cinema-poster,.qr-home .hero-cinema-video{object-position:center 50%}
-  .qr-home .hero-cinema-shade{height:var(--hero-media-height);bottom:auto;background:linear-gradient(180deg,rgba(0,0,0,.20),transparent 25%,transparent 75%,rgba(0,0,0,.15))}
-  .qr-home .hero-cinema-content{width:calc(100% - 32px);padding:calc(var(--hero-media-height) + 22px) 0 12px}
+  .qr-home .hero-cinema{background:#1c1c1c;min-height:0}
+  .qr-home .hero-cinema-media{height:100%;bottom:0}
+  .qr-home .hero-cinema-poster,.qr-home .hero-cinema-video{object-position:58% center}
+  .qr-home .hero-cinema-shade{height:100%;bottom:0;background:linear-gradient(180deg,rgba(14,10,7,.13) 0%,rgba(14,10,7,.28) 12%,rgba(14,10,7,.78) 32%,rgba(14,10,7,.88) 65%,rgba(14,10,7,.94) 100%)}
+  .qr-home .hero-cinema-content{width:calc(100% - 32px);padding:clamp(88px,25vw,145px) 0 12px}
   .qr-home .hero-cinema-copy{margin:0}
   .qr-home .hero-cinema-eyebrow,.qr-home .hero-cinema .hero-claim,.qr-home .hero-cinema .hero-description,.qr-home .hero-cinema .hero-mini,.qr-home .hero-shortcuts{display:none}
   .qr-home .hero-cinema h1{font-size:clamp(29px,8.35vw,50px);line-height:1.04;margin:0 0 13px;letter-spacing:-.045em}
