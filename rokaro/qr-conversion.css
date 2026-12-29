@@ -132,7 +132,11 @@ html:has(.qr-conversion){scroll-behavior:auto}
   .qr-home .hero-cinema-bottom{border:0;min-height:0;padding:0;justify-content:center}
   .qr-home .hero-cinema-scroll{display:none}
   .qr-home .hero-cinema-playback{position:absolute;top:8px;right:0;margin:0}
-  .qr-home .hero-video-button{background:#1c1c1cd9;border:1px solid #fff9;border-radius:4px;padding:7px 10px;min-height:44px;font-size:11px}
+  .qr-home .hero-video-button{display:grid;place-items:center;width:44px;min-height:44px;background:#1c1c1cd9;border:1px solid #fff9;border-radius:4px;padding:0;font-size:0}
+  .qr-home .hero-video-button span{display:block;width:12px;height:14px;margin:0;font-size:0}
+  .qr-home .hero-video-button[aria-label="Pauziraj video"] span{border-inline:4px solid currentColor}
+  .qr-home .hero-video-button[aria-label="Pokreni video"] span{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid currentColor}
+  .qr-home .hero-video-button:disabled{display:none}
   .qr-home .mobile-service-nav{display:block;background:var(--cream);border-bottom:1px solid var(--line);padding:6px 0}
   .qr-home .mobile-service-nav-inner{width:calc(100% - 32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .qr-home .mobile-service-nav a{min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:750;font-size:12px;text-align:center;line-height:1.25;color:var(--ink)}
