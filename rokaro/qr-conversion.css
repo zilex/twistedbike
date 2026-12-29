@@ -103,3 +103,43 @@ html:has(.qr-conversion){scroll-behavior:auto}
 @media(max-width:800px){
  .qr-home .event-row{grid-template-columns:25px minmax(0,1fr) 44px}
 }
+
+/* Mobile hero: cinematic background, less copy and one clear primary action. */
+.qr-home .hero-mobile-summary,.qr-home .mobile-service-nav{display:none}
+@media (max-width:760px){
+  .qr-home .site-header{height:60px}
+  .qr-home .header-layout{width:calc(100% - 32px)}
+  .qr-home .brand{width:clamp(120px,35vw,158px)}
+  .qr-home .header-cta{display:none}
+  .qr-home .menu-toggle{margin-left:auto;border:0;padding:10px}
+  .qr-home .main-nav{max-height:calc(100dvh - 60px)}
+  .qr-home .hero-cinema{background:#1c1c1c;min-height:0}
+  .qr-home .hero-cinema-media{height:100%;bottom:0}
+  .qr-home .hero-cinema-poster,.qr-home .hero-cinema-video{object-position:58% center}
+  .qr-home .hero-cinema-shade{height:100%;bottom:0;background:linear-gradient(180deg,rgba(14,10,7,.13) 0%,rgba(14,10,7,.28) 12%,rgba(14,10,7,.78) 32%,rgba(14,10,7,.88) 65%,rgba(14,10,7,.94) 100%)}
+  .qr-home .hero-cinema-content{width:calc(100% - 32px);padding:clamp(88px,25vw,145px) 0 12px}
+  .qr-home .hero-cinema-copy{margin:0}
+  .qr-home .hero-cinema-eyebrow,.qr-home .hero-cinema .hero-claim,.qr-home .hero-cinema .hero-description,.qr-home .hero-cinema .hero-mini,.qr-home .hero-shortcuts{display:none}
+  .qr-home .hero-cinema h1{font-size:clamp(29px,8.35vw,50px);line-height:1.04;margin:0 0 13px;letter-spacing:-.045em}
+  .qr-home .hero-mobile-summary{display:block;color:#ece3d9;font-size:15px;line-height:1.5;margin:0 0 15px;max-width:55ch}
+  .qr-home .hero-price{width:100%;margin:0 0 17px;padding:0 0 0 10px;background:transparent;border-color:#ff914a}
+  .qr-home .hero-price strong{font-size:20px;line-height:1.2;font-weight:800}
+  .qr-home .hero-price span{font-size:12px;line-height:1.4;margin-top:3px}
+  .qr-home .hero-cinema .hero-actions{display:flex;flex-direction:column;gap:0;align-items:stretch!important}
+  .qr-home .hero-cinema .hero-actions .button-primary{min-height:48px;font-size:15px}
+  .qr-home .hero-cinema .hero-actions .hero-messenger{min-height:44px;background:transparent;border:0;color:#e8dfd6;font-size:13px;font-weight:650;gap:6px;align-self:center;width:auto;padding:8px 14px;text-decoration:underline;text-underline-offset:3px}
+  .qr-home .hero-cinema .hero-actions .hero-messenger:hover{color:#ffad75}
+  .qr-home .hero-cinema-bottom{border:0;min-height:0;padding:0;justify-content:center}
+  .qr-home .hero-cinema-scroll{display:none}
+  .qr-home .hero-cinema-playback{position:absolute;top:8px;right:0;margin:0}
+  .qr-home .hero-video-button{display:grid;place-items:center;width:44px;min-height:44px;background:#1c1c1cd9;border:1px solid #fff9;border-radius:4px;padding:0;font-size:0}
+  .qr-home .hero-video-button span{display:block;width:12px;height:14px;margin:0;font-size:0}
+  .qr-home .hero-video-button[aria-label="Pauziraj video"] span{border-inline:4px solid currentColor}
+  .qr-home .hero-video-button[aria-label="Pokreni video"] span{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid currentColor}
+  .qr-home .hero-video-button:disabled{display:none}
+  .qr-home .mobile-service-nav{display:block;background:var(--cream);border-bottom:1px solid var(--line);padding:6px 0}
+  .qr-home .mobile-service-nav-inner{width:calc(100% - 32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .qr-home .mobile-service-nav a{min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:750;font-size:12px;text-align:center;line-height:1.25;color:var(--ink)}
+  .qr-home .mobile-service-nav a span{color:var(--orange-ink)}
+  .qr-home .mobile-service-nav a:not(:last-child){border-right:1px solid var(--line)}
+}
